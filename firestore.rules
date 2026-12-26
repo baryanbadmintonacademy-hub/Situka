@@ -1,0 +1,39 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // An admin is a signed-in user with a document in "admins" (created only in the Firebase console).
+    function isAdmin() {
+      return request.auth != null &&
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
+
+    match /settings/{id} { allow read: if true; allow write: if isAdmin(); }
+    match /content/{id}  { allow read: if true; allow write: if isAdmin(); }
+    match /private/{id}  { allow read, write: if isAdmin(); }
+
+    match /{col}/{id} {
+      function managed() {
+        return col in ['slides','programs','projects','news','events','gallery','videos','stories','team','newsletters','faqs'];
+      }
+      allow read: if managed() && (resource.data.published == true || isAdmin());
+      allow write: if managed() && isAdmin();
+    }
+
+    // Visitors may only add their own email address; only admins can read or remove them.
+    match /subscribers/{email} {
+      allow create: if request.resource.data.keys().hasOnly(['email', 'createdAt'])
+        && request.resource.data.email == email
+        && email.size() <= 254
+        && email == email.lower()
+        && email.matches('^[^@ /]+@[^@ /]+[.][^@ /]+$')
+        && request.resource.data.createdAt == request.time;
+      allow read, delete: if isAdmin();
+    }
+  }
+}

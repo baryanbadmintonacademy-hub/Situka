@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin | Situka Community Foundation</title>
+<link rel="icon" href="favicon.png">
+<style>
+:root{
+  --blue:#345dac;--blue-d:#1f3b73;--ink:#111a30;--red:#e62e36;--red-d:#c11f27;
+  --green:#71bf59;--green-d:#3d7f2c;--purple:#623a9a;
+  --bg:#fff;--soft:#f4f6fb;--line:#e1e6f1;--muted:#56607a;
+  --radius:18px;--shadow:0 18px 45px -22px rgba(31,59,115,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.14;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5.6vw,4.3rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.75rem);margin-bottom:16px}
+h3{font-size:1.3rem;margin-bottom:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:8px 14px}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header::before,.footer::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--red) 0 25%,var(--green) 25% 50%,var(--purple) 50% 75%,var(--blue) 75%)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{height:56px;width:auto}
+.brand strong{display:block;font-family:"Fraunces",serif;font-size:1.15rem;line-height:1.1}
+.brand span{display:block;font-size:.78rem;color:var(--muted)}
+.menu{display:flex;align-items:center;gap:26px;list-style:none}
+.menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a[aria-current]{color:var(--blue);border-color:var(--green)}
+.menu .btn,.menu .btn:hover{color:#fff;border:0;padding:11px 22px}
+.toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:700 .9rem "Figtree",sans-serif;color:var(--ink);cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;border:2px solid transparent;font:700 1rem "Figtree",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red-d);color:#fff}.btn-red:hover{background:#a5161e}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.btn-line{border-color:currentColor;color:var(--blue-d);background:transparent}
+.btn-light{background:#fff;color:var(--blue-d)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 88% 20%,#e9e2f6,transparent 70%),radial-gradient(700px 500px at 0% 100%,#e6f4e1,transparent 70%),var(--soft);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:84px 0 110px}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.lead{font-size:1.18rem;color:var(--muted);max-width:58ch;margin-top:18px}
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero-art::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:var(--shadow)}
+.hero-art::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed #b9c4e0;animation:spin 90s linear infinite}
+.hero-art img{position:relative;width:68%;animation:rise 1.2s ease both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+
+.page-hero{background:linear-gradient(120deg,var(--blue-d),var(--blue) 55%,var(--purple));color:#fff;padding:78px 0 84px;position:relative;overflow:hidden}
+.page-hero::after{content:"";position:absolute;right:-60px;bottom:-90px;width:380px;height:380px;background:url(logo-mark.png) center/contain no-repeat;opacity:.14;filter:brightness(0) invert(1)}
+.page-hero h1{font-size:clamp(2.2rem,4.6vw,3.5rem);max-width:18ch}
+.page-hero .lead{color:#e4e9fb}
+
+/* quick actions */
+.quick{margin-top:-52px;position:relative;z-index:2}
+.quick .wrap{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.quick a{padding:28px 30px;text-decoration:none;color:var(--ink);border-top:5px solid var(--c);transition:background .2s}
+.quick a:hover{background:var(--soft)}
+.quick b{display:block;font-family:"Fraunces",serif;font-size:1.25rem}
+.quick span{color:var(--muted);font-size:.95rem}
+
+/* sections */
+section.block{padding:96px 0}
+.soft{background:var(--soft)}
+.head{max-width:640px;margin-bottom:46px}
+.head p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.four{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;border-top:5px solid var(--c,var(--blue));transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card p,.card li{color:var(--muted);font-size:.97rem}
+.card ul{margin:14px 0 0 18px}
+.more{display:inline-block;margin-top:16px;font-weight:700;text-decoration:none}
+.r{--c:var(--red)}.g{--c:var(--green)}.p{--c:var(--purple)}.b{--c:var(--blue)}
+.icon{width:46px;height:46px;margin-bottom:18px;fill:none;stroke:var(--c,var(--blue));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 62px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps p{color:var(--muted)}
+
+.band{background:var(--blue-d);color:#fff;padding:80px 0;text-align:center}
+.band p{color:#d6ddf4;max-width:56ch;margin:0 auto}
+.band .actions{justify-content:center}
+.band .btn-line{color:#fff}
+
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;padding:18px 0}
+details p{padding-bottom:18px;color:var(--muted)}
+
+/* forms */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:16px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid #c9d1e4;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid #cdd9f5;outline-offset:0}
+fieldset{border:0;margin-bottom:18px}
+legend{font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;padding:10px 18px;border:1.5px solid #c9d1e4;border-radius:999px}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--purple);outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;gap:12px}
+.status{margin-top:14px;font-weight:600;color:var(--green-d)}
+.note{font-size:.88rem;color:var(--muted);margin-top:14px}
+
+.contact-list{list-style:none;margin-top:26px}
+.contact-list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.contact-list b{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+.contact-list a{font-size:1.15rem;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.tile{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;position:relative;background:linear-gradient(140deg,var(--c),var(--blue-d));color:#fff;border:0;cursor:default}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:20px;bottom:16px;right:20px;font-weight:700;text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.tile.empty::before{content:"";position:absolute;inset:18% 30% 28%;background:url(logo-mark.png) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.35}
+button.tile:not(.empty){cursor:zoom-in}
+dialog{margin:auto;border:0;border-radius:14px;padding:0;max-width:min(1000px,92vw);background:#000}
+dialog img{max-height:85vh}
+dialog::backdrop{background:rgba(10,15,30,.88)}
+dialog button{position:absolute;top:10px;right:10px;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+
+.prose{max-width:760px}
+.prose h2{font-size:1.5rem;margin-top:36px}
+.prose p,.prose ul{margin-bottom:14px;color:var(--muted)}
+.prose ul{padding-left:20px}
+
+/* footer */
+.footer{background:var(--ink);color:#c6cde0;font-size:.95rem}
+.footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px;padding:64px 0 40px}
+.footer h3{font-size:1.05rem;color:#fff}
+.footer ul{list-style:none}.footer li{margin-bottom:8px;overflow-wrap:anywhere}
+.footer a{color:#c6cde0;text-decoration:none}.footer a:hover{color:#fff;text-decoration:underline}
+.footer .logo-card{background:#fff;border-radius:16px;padding:14px;width:170px}
+.copy{border-top:1px solid #2a3552;padding:20px 0;font-size:.85rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1f8f4c;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .toggle{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;padding:20px 24px 26px;gap:14px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .menu.open{display:flex}
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .hero .wrap{padding:56px 0 100px}
+  .hero-art{width:min(380px,82%);margin:0 auto}
+  .four{grid-template-columns:1fr 1fr}
+  .footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .quick .wrap,.four,form .row,.footer .cols{grid-template-columns:1fr}
+  section.block{padding:64px 0}
+  .panel{padding:22px}
+  .brand span span{display:none}
+  .brand img{height:46px}
+  .brand strong{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+.more-menu details{position:relative;border:0;background:none;padding:0;margin:0}
+.more-menu summary{padding:6px 0;font-size:.95rem;font-weight:600}
+.more-menu ul{position:absolute;right:0;top:100%;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 20px;min-width:170px;box-shadow:var(--shadow)}
+.more-menu li{padding:4px 0}
+.subscribe{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:28px 0;border-top:1px solid #2a3552}
+.subscribe div{flex:1 1 260px}.subscribe input{width:min(320px,100%);margin:0}.subscribe .status{width:100%;margin:0;color:#a9e39a}
+.slider{position:relative;height:min(82vh,680px);min-height:560px;background:var(--ink);overflow:hidden}
+.slider[hidden],.hero[hidden]{display:none}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.slide.on{opacity:1;visibility:visible}
+.slide>img{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,42,.82),rgba(10,18,42,.15))}
+.slide .wrap{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff}
+.slide h2{font-size:clamp(2.1rem,5vw,3.8rem);max-width:16ch}.slide p{max-width:52ch;font-size:1.1rem}.slide .btn{margin-top:22px}
+.slider-nav{position:absolute;z-index:2;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:10px}
+.slider-nav button{border:0;border-radius:999px;min-width:38px;height:38px;padding:0 12px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;cursor:pointer}
+.slider-nav button[aria-current=true]{background:#fff;color:var(--ink)}
+.item{padding:0;overflow:hidden}.item>img,.item>video,.item>iframe{width:100%;aspect-ratio:16/10;object-fit:cover;border:0}
+.item>div{padding:24px}.item p{white-space:pre-line}.item time{font-size:.85rem;font-weight:700;color:var(--blue)}
+[data-payment] p{white-space:pre-line}[data-payment]{margin-bottom:28px}
+@media(max-width:980px){.more-menu ul{position:static;box-shadow:none;border:0;padding:4px 14px}}
+
+.slide::after{content:none}
+.slide>img+.wrap::before{content:none}
+.slide:has(>img)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,42,.85),rgba(10,18,42,.2))}
+.slide>img{animation:zoom 14s ease-out both}.slide.on>img{animation-name:zoomon}
+@keyframes zoom{to{transform:none}}@keyframes zoomon{from{transform:scale(1.12)}}
+.s1{background:radial-gradient(circle at 82% 35%,#7a4cc0,transparent 48%),linear-gradient(125deg,#101d45,#2b4f99 60%,#345dac)}
+.s2{background:radial-gradient(circle at 80% 40%,#a5d98f,transparent 45%),linear-gradient(125deg,#123c2a,#2f6b2a 60%,#4f9a3c)}
+.s3{background:radial-gradient(circle at 80% 40%,#f2767b,transparent 45%),linear-gradient(125deg,#3a1650,#7d2160 55%,#c92a35)}
+.slide h1,.slide h2,.slide .photo-title{font-size:clamp(2.2rem,5vw,4rem);max-width:15ch;margin-bottom:16px}
+.copy-col{max-width:620px}
+.s1 .wrap,.s2 .wrap,.s3 .wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}
+.art{width:min(400px,36vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);outline:2px dashed rgba(255,255,255,.4);outline-offset:18px}
+.s1 .art{background:#fff}.art img{width:68%}.art svg{width:68%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.slide.on .copy-col>*{animation:rise .9s ease both}.slide.on .copy-col>:nth-child(2){animation-delay:.15s}.slide.on .copy-col>:nth-child(3){animation-delay:.3s}
+.slide.on .art{animation:rise 1.1s .2s ease both}
+.slider-nav{align-items:center}.slider-nav .dot{min-width:12px;width:12px;height:12px;padding:0;background:rgba(255,255,255,.45)}
+.slider-nav .dot[aria-current=true]{width:34px;background:#fff}
+.quick .wrap{margin-top:0}
+.pillars .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:96px}
+.pillar{color:#fff;border-radius:28px;padding:44px 34px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--c)}
+.pillar.r{--c:linear-gradient(150deg,#e62e36,#8f1420)}.pillar.g{--c:linear-gradient(150deg,#4f9a3c,#1f4f1c)}.pillar.p{--c:linear-gradient(150deg,#7a4cc0,#3b1f6b)}
+.pillar::before{content:"";position:absolute;right:-30px;top:-20px;width:200px;height:220px;background:url(logo-mark.png) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.16}
+.pillar h2{font-size:2.4rem;margin-bottom:6px}
+@media(max-width:860px){
+  .slider{height:auto;min-height:0;display:grid}
+  .slide{position:relative;grid-area:1/1;min-height:600px;display:flex}
+  .slide>img{position:absolute;inset:0}
+  .slide .wrap{position:relative;padding:44px 0 160px}
+  .slide:has(>img) .wrap{position:absolute}
+  .s1 .wrap,.s2 .wrap,.s3 .wrap{flex-direction:column-reverse;justify-content:center;gap:44px}
+  .art{width:200px}
+  .pillars .wrap{grid-template-columns:1fr;padding-bottom:64px}
+}
+.chat-open{position:fixed;right:18px;bottom:88px;z-index:41;border:2px solid #fff;border-radius:999px;padding:13px 20px;font:700 .95rem "Figtree",sans-serif;color:#fff;background:linear-gradient(120deg,var(--purple),var(--blue));box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer}
+.chat{position:fixed;right:18px;bottom:150px;z-index:45;width:min(370px,100vw - 36px);height:min(520px,100vh - 180px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(10,18,42,.35);overflow:hidden}
+.chat[hidden]{display:none}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;background:linear-gradient(120deg,var(--purple),var(--blue))}
+.chat header button{background:none;border:0;color:#fff;font-weight:700;cursor:pointer}
+.chat-log{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+.chat-log p{padding:10px 14px;border-radius:14px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-log .bot{background:var(--soft);align-self:flex-start}.chat-log .me{background:var(--blue);color:#fff;align-self:flex-end}
+.chat form{display:flex;gap:8px;padding:10px}.chat input{margin:0;flex:1;min-width:0}.chat .btn{padding:10px 18px}
+.chat small{padding:0 14px 12px;color:var(--muted);font-size:.76rem;line-height:1.4}
+.chat-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 10px;flex:none}
+.chat-chips button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 .82rem "Figtree",sans-serif;color:var(--blue-d);cursor:pointer}
+body{background:var(--soft)}
+.notice{position:fixed;z-index:60;left:50%;transform:translateX(-50%);bottom:18px;background:var(--ink);color:#fff;padding:12px 22px;border-radius:12px;max-width:92vw}
+.notice:empty{display:none}
+[hidden]{display:none!important}
+.login{width:min(420px,100% - 32px);margin:8vh auto}.login img{margin:0 auto 12px}.login h2{text-align:center}.login .btn{width:100%}
+.link{background:none;border:0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;margin-top:12px}
+.admin{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.admin aside{background:#fff;border-right:1px solid var(--line);padding:18px}.admin aside img{height:40px}
+#tabs{display:flex;flex-direction:column;margin-top:18px}
+#tabs button{text-align:left;background:none;border:0;border-radius:10px;padding:9px 12px;font:600 .95rem inherit;cursor:pointer}
+#tabs button[aria-current=true]{background:var(--blue);color:#fff}
+#view{padding:32px;max-width:900px;min-width:0}
+#view .panel{margin-bottom:22px}
+.line{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.line img{width:64px;height:48px;object-fit:cover;border-radius:8px}.line span{flex:1;min-width:0;overflow-wrap:anywhere}
+.line button,.small{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
+.check{display:flex;gap:10px;align-items:center}.check input{width:auto;margin:0}
+.upload{font-weight:400}
+@media(max-width:760px){.admin{grid-template-columns:1fr}#tabs{flex-direction:row;overflow-x:auto}#tabs button{white-space:nowrap}#view{padding:18px}}
+
+</style>
+</head>
+<body>
+<p id="notice" class="notice" role="status">Loading…</p>
+<form id="login" class="panel login" hidden>
+  <img src="logo-mark.png" alt="" width="90">
+  <h2>Admin sign in</h2>
+  <label>Email<input type="email" name="email" required autocomplete="username"></label>
+  <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+  <button class="btn btn-blue">Sign in</button>
+  <button type="button" id="reset" class="link">Forgot password?</button>
+</form>
+<div id="app" class="admin" hidden>
+  <aside><a class="brand" href="index.html"><img src="logo-mark.png" alt=""><strong>Situka admin</strong></a><nav id="tabs"></nav><button type="button" id="logout" class="link">Sign out</button></aside>
+  <main id="view"></main>
+</div>
+<script type="module">
+const TEXTS = [["Changing lives", "index_1", "Lifting communities, changing lives"], ["Changing lives", "index_2", "We work alongside children, women, youth and families in Uganda so that everyone can learn, stay healthy and live with dignity."], ["Changing lives", "index_3", "Every child deserves the chance to learn"], ["Changing lives", "index_4", "Help with school materials, fees and mentorship can keep a young person in class."], ["Changing lives", "index_5", "Open hands make strong communities"], ["Changing lives", "index_6", "Give your time, your skills or your support. There is a place for you."], ["Changing lives", "index_7", "What we work on"], ["Changing lives", "index_8", "Four connected areas, because a child learns better when the family is healthy and has an income."], ["Changing lives", "index_9", "Rise"], ["Changing lives", "index_10", "Situka is a call to get up. We help people find their footing again."], ["Changing lives", "index_11", "Grow"], ["Changing lives", "index_12", "Learning and practical skills open doors that stay open."], ["Changing lives", "index_13", "Thrive"], ["Changing lives", "index_14", "Healthy, confident families lift the whole community."], ["Changing lives", "index_15", "Change that starts with the community"], ["Changing lives", "index_16", "We believe the people closest to a problem understand it best. Our role is to listen, bring resources and skills together, and walk with communities as they build their own solutions."], ["Changing lives", "index_17", "Listen"], ["Changing lives", "index_18", "We meet families and local leaders to understand what is needed most."], ["Changing lives", "index_19", "Plan together"], ["Changing lives", "index_20", "The community helps design the activity and takes part in running it."], ["Changing lives", "index_21", "Act"], ["Changing lives", "index_22", "Volunteers, donors and partners put resources where they count."], ["Changing lives", "index_23", "Follow up"], ["Changing lives", "index_24", "We check what changed, report honestly and improve."], ["Changing lives", "index_25", "Latest news"], ["Changing lives", "index_26", "Every act of kindness lifts someone"], ["Changing lives", "index_27", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["About us", "about_1", "About Situka Community Foundation"], ["About us", "about_2", "A community-centred charity with a simple promise: changing lives."], ["About us", "about_3", "Who we are"], ["About us", "about_4", "Situka Community Foundation is a charity organisation in Uganda. “Situka” is a call to rise, and that is what our work is about: open hands helping people stand up, grow and thrive."], ["About us", "about_5", "Our mission"], ["About us", "about_6", "To empower vulnerable people and communities through education, health, skills and care, so they can build better lives."], ["About us", "about_7", "Our vision"], ["About us", "about_8", "Self-reliant communities where every person lives with dignity and hope."], ["About us", "about_9", "What we stand for"], ["About us", "about_10", "Compassion"], ["About us", "about_11", "We treat every person with kindness and respect."], ["About us", "about_12", "Integrity"], ["About us", "about_13", "We account honestly for what we receive and how we use it."], ["About us", "about_14", "Participation"], ["About us", "about_15", "Communities have a real voice in the work that affects them."], ["About us", "about_16", "Inclusion"], ["About us", "about_17", "Help is offered without discrimination by gender, faith, tribe or ability."], ["About us", "about_18", "Accountability"], ["About us", "about_19", "Donors and communities deserve to know where support goes. Ask us about any programme, and we will tell you what it involves and how funds are used."], ["About us", "about_20", "How can I find out how my donation was used?"], ["About us", "about_21", "Contact us by email or phone with the date and amount of your gift and we will share an update on the programme you supported."], ["About us", "about_22", "Can I give to a particular programme?"], ["About us", "about_23", "Yes. Choose the programme on the donation form, or leave it on “Where it is needed most”."], ["About us", "about_24", "Can I donate items instead of money?"], ["About us", "about_25", "Yes. Books, clothes, food and equipment in good condition can be offered. Please contact us first so we can confirm what is needed."], ["About us", "about_26", "Every act of kindness lifts someone"], ["About us", "about_27", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Programmes", "programs_1", "Our programmes"], ["Programmes", "programs_2", "Practical support in the areas that shape a person’s future."], ["Programmes", "programs_3", "Every act of kindness lifts someone"], ["Programmes", "programs_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Get involved", "get-involved_1", "Get involved"], ["Get involved", "get-involved_2", "Your time, skills and networks can change as much as money does."], ["Get involved", "get-involved_3", "Ways to help"], ["Get involved", "get-involved_4", "Volunteer"], ["Get involved", "get-involved_5", "Teach, mentor, help at outreach days, take photos or support the office."], ["Get involved", "get-involved_6", "Partnership"], ["Get involved", "get-involved_7", "Organisations can co-fund programmes, send staff teams or share expertise."], ["Get involved", "get-involved_8", "Fundraise"], ["Get involved", "get-involved_9", "Run a walk, a school drive or a birthday appeal in support of the foundation."], ["Get involved", "get-involved_10", "Donate items"], ["Get involved", "get-involved_11", "Offer books, clothing, food or equipment that families can use."], ["Get involved", "get-involved_12", "Join us"], ["Get involved", "get-involved_13", "Tell us how you would like to help and we will get back to you."], ["Donate", "donate_1", "Make a gift that changes a life"], ["Donate", "donate_2", "Choose an amount and a programme. We will reply with the official way to pay."], ["Donate", "donate_3", "Official payment details"], ["Donate", "donate_4", "How giving works"], ["Donate", "donate_5", "Send your pledge"], ["Donate", "donate_6", "Fill in the form. No money is taken on this website."], ["Donate", "donate_7", "Receive payment details"], ["Donate", "donate_8", "We reply with the foundation’s official payment options."], ["Donate", "donate_9", "Get confirmation"], ["Donate", "donate_10", "Once your gift arrives, we confirm it and thank you."], ["Donate", "donate_11", "For your safety, only pay using details confirmed by the foundation on +256 702 151468 or situkacommunity@gmail.com."], ["Gallery", "gallery_1", "Gallery"], ["Gallery", "gallery_2", "Moments from our work in the community. Photos are coming soon."], ["Gallery", "gallery_3", "Every act of kindness lifts someone"], ["Gallery", "gallery_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Contact", "contact_1", "Talk to us"], ["Contact", "contact_2", "Questions, ideas, offers of help or a community in need: we would like to hear from you."], ["Contact", "contact_3", "Contact details"], ["Contact", "contact_4", "CountryUganda"], ["Projects", "projects_1", "Projects"], ["Projects", "projects_2", "The work we are doing on the ground."], ["Projects", "projects_3", "Every act of kindness lifts someone"], ["Projects", "projects_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["News", "news_1", "News"], ["News", "news_2", "Updates from the foundation."], ["News", "news_3", "Every act of kindness lifts someone"], ["News", "news_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Events", "events_1", "Events"], ["Events", "events_2", "Join us at an upcoming activity."], ["Events", "events_3", "Every act of kindness lifts someone"], ["Events", "events_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Videos", "videos_1", "Videos"], ["Videos", "videos_2", "Watch our work."], ["Videos", "videos_3", "Every act of kindness lifts someone"], ["Videos", "videos_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Stories", "stories_1", "Stories"], ["Stories", "stories_2", "Voices from the people and communities we work with."], ["Stories", "stories_3", "Every act of kindness lifts someone"], ["Stories", "stories_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Our team", "team_1", "Our team"], ["Our team", "team_2", "The people behind the foundation."], ["Our team", "team_3", "Every act of kindness lifts someone"], ["Our team", "team_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Newsletter", "newsletter_1", "Newsletter"], ["Newsletter", "newsletter_2", "Read past issues and subscribe at the foot of this page."], ["Newsletter", "newsletter_3", "Every act of kindness lifts someone"], ["Newsletter", "newsletter_4", "Give, volunteer or partner with us. Whatever you can offer, there is a place for it."], ["Privacy notice", "privacy_1", "Privacy notice"], ["Privacy notice", "privacy_2", "How we handle the information you share with us."], ["Privacy notice", "privacy_3", "What we collect"], ["Privacy notice", "privacy_4", "The contact, donation and volunteer forms do not store anything. They prepare a WhatsApp or email message on your device, and we receive it only when you press send. We then have the details you included, such as your name, phone number, email and message."], ["Privacy notice", "privacy_5", "Newsletter"], ["Privacy notice", "privacy_6", "If you subscribe, we store your email address and the date in Google Firebase so we can send you updates. Ask us at any time to remove it."], ["Privacy notice", "privacy_7", "Site assistant"], ["Privacy notice", "privacy_8", "The assistant runs in your own browser. What you type is not sent to us or to any AI service."], ["Privacy notice", "privacy_9", "How we use it"], ["Privacy notice", "privacy_10", "We use it to reply to you, arrange volunteering or partnerships, process donations and keep the records the law requires. We do not sell it."], ["Privacy notice", "privacy_11", "Other services"], ["Privacy notice", "privacy_12", "WhatsApp and email providers handle messages under their own policies. Website content is stored with Google Firebase, and photos and videos with Cloudinary. The site loads fonts from Google Fonts, which receives your IP address."], ["Privacy notice", "privacy_13", "Your choices"], ["Terms of use", "terms_1", "Terms of use"], ["Terms of use", "terms_2", "The basics of using this website."], ["Terms of use", "terms_3", "Using this site"], ["Terms of use", "terms_4", "This website shares information about Situka Community Foundation. Please use it lawfully and do not try to disrupt it."], ["Terms of use", "terms_5", "Donations"], ["Terms of use", "terms_6", "A pledge sent from this site is not a payment. Pay only using details confirmed by the foundation. Ask us about refunds or changes as soon as possible."], ["Terms of use", "terms_7", "Content"], ["Terms of use", "terms_8", "The foundation’s name, logo and content may not be used to raise money or suggest endorsement without written permission."], ["Terms of use", "terms_9", "Contact"]];
+
+const base = "https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+let app, db, auth, fs, au;
+
+let config = null, configured = false;
+async function start(withAuth = false) {
+  config = await fetch("/__/firebase/init.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  configured = !!config?.apiKey;
+  if (!configured) return false;
+  const { initializeApp } = await import(base + "app.js");
+  app = initializeApp(config);
+  fs = await import(base + "firestore.js");
+  db = fs.getFirestore(app);
+  if (withAuth) {
+    au = await import(base + "auth.js");
+    auth = au.getAuth(app);
+  }
+  return true;
+}
+// Only web links, site pages, phone and email links are ever used from stored content.
+const safeUrl = u => /^(https:\/\/|mailto:|tel:|[\w-]+\.html)/i.test(u || "") ? u : "";
+
+// Ask Cloudinary for a resized, compressed copy.
+const fit = (url, width = 1600) =>
+  safeUrl(url).replace(/(res\.cloudinary\.com\/[^/]+\/(?:image|video)\/upload\/)/, `$1f_auto,q_auto,c_limit,w_${width}/`);
+
+const youtubeId = u => (u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/)?.[1];
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k in node) node[k] = v; else node.setAttribute(k, v);
+  }
+  node.append(...children.filter(Boolean));
+  return node;
+}
+
+
+const $ = s => document.querySelector(s);
+const say = (text, ms = 6000) => {
+  const n = $("#notice"); n.textContent = text;
+  clearTimeout(say.t); if (ms) say.t = setTimeout(() => n.textContent = "", ms);
+};
+const fail = err => { console.error(err); say("That did not work: " + (err.code || err.message)); };
+
+/* ---------- what can be edited ---------- */
+const title = ["title", "Title"], text = ["text", "Text", "textarea"], image = ["image", "Photo", "image"],
+  date = ["date", "Date", "date"], link = ["link", "Link (https://… or page.html)"], button = ["button", "Link wording"],
+  order = ["order", "Position (lower shows first)", "number"], video = ["video", "Video (upload, or paste a YouTube link)", "video"];
+const LISTS = {
+  slides: ["Home slides", [["title", "Heading"], text, image, link, button, order]],
+  programs: ["Programmes", [title, text, ["items", "What it includes (one per line)", "textarea"], image, order]],
+  projects: ["Projects", [title, text, image, date, link, button, order]],
+  news: ["News", [title, date, text, image, link, button]],
+  events: ["Events", [title, date, ["role", "Place and time"], text, image, link, button]],
+  gallery: ["Gallery", [["title", "Caption"], image, order]],
+  videos: ["Videos", [title, text, video, date, order]],
+  stories: ["Stories", [["title", "Name"], ["role", "Who they are"], text, image, order]],
+  team: ["Team", [["title", "Name"], ["role", "Role"], text, image, order]],
+  faqs: ["Assistant answers", [["title", "Question (add other ways of asking it too)"], ["text", "Answer", "textarea"], link, order]],
+  newsletters: ["Newsletter issues", [title, date, text, image, link, button]]
+};
+const SETTINGS = [["name", "Organisation name"], ["tagline", "Tagline"], ["phone", "Phone / WhatsApp (with +256)"], ["email", "Email"],
+  ["location", "Location"], ["logo", "Logo", "image"], ["amounts", "Donation amounts, separated by ; (e.g. 20,000; 50,000)"],
+  ["paymentDetails", "Official payment details (shown to everyone on the Donate page)", "textarea"],
+  ["facebook", "Facebook link"], ["instagram", "Instagram link"], ["tiktok", "TikTok link"], ["youtube", "YouTube link"], ["x", "X link"]];
+
+/* ---------- Cloudinary upload ---------- */
+async function upload(file, kind) {
+  const c = (await fs.getDoc(fs.doc(db, "private", "cloudinary"))).data();
+  if (!c?.cloudName || !c?.preset) throw new Error("First fill in the Media settings tab.");
+  if (!file.type.startsWith(kind + "/")) throw new Error(`Choose ${kind === "image" ? "a photo" : "a video"} file.`);
+  const max = kind === "image" ? 10 : 100;
+  if (file.size > max * 1024 * 1024) throw new Error(`The file must be under ${max} MB.`);
+  const body = new FormData();
+  body.append("file", file);
+  body.append("upload_preset", c.preset);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${encodeURIComponent(c.cloudName)}/${kind}/upload`, { method: "POST", body });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.error?.message || "Upload failed");
+  return json.secure_url;
+}
+
+/* ---------- form builder ---------- */
+function field([key, label, type], value) {
+  if (type === "textarea") return el("label", { textContent: label }, el("textarea", { name: key, rows: 4, value: value ?? "" }));
+  const input = el("input", { name: key, value: value ?? "", type: type === "date" || type === "number" ? type : "text" });
+  if (type !== "image" && type !== "video") return el("label", { textContent: label }, input);
+  const file = el("input", { type: "file", accept: type + "/*", className: "upload" });
+  file.onchange = async () => {
+    if (!file.files[0]) return;
+    const save = file.form.querySelector("[data-save]");
+    save.disabled = true; say("Uploading…", 0);
+    try { input.value = await upload(file.files[0], type); say("Uploaded. Press Save."); }
+    catch (err) { fail(err); }
+    save.disabled = false; file.value = "";
+  };
+  input.placeholder = "Upload below, or paste a link";
+  return el("label", { textContent: label }, input, file);
+}
+const values = (form, fields) => Object.fromEntries(fields.map(([k, , type]) => {
+  const v = form.elements[k].value.trim();
+  return [k, type === "number" ? (v === "" ? 100 : Number(v)) : v];
+}));
+function editor(heading, fields, data, onSave, extra) {
+  const form = el("form", { className: "panel" }, el("h3", { textContent: heading }),
+    ...fields.map(f => field(f, data[f[0]])), extra, el("button", { className: "btn btn-blue", textContent: "Save", "data-save": "" }));
+  form.onsubmit = async e => {
+    e.preventDefault();
+    try { await onSave(values(form, fields), form); say("Saved. The website is updated."); } catch (err) { fail(err); }
+  };
+  return form;
+}
+
+/* ---------- tabs ---------- */
+const view = () => $("#view");
+
+async function single(path, heading, fields, help) {
+  const ref = fs.doc(db, ...path.split("/"));
+  const data = (await fs.getDoc(ref)).data() || {};
+  view().replaceChildren(el("h2", { textContent: heading }), el("p", { textContent: help }),
+    editor(heading, fields, data, v => fs.setDoc(ref, v)));
+}
+
+async function list(name) {
+  const [heading, fields] = LISTS[name];
+  const snap = await fs.getDocs(fs.collection(db, name));
+  const rows = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+    .sort((a, b) => (a.order ?? 100) - (b.order ?? 100) || String(b.date || "").localeCompare(String(a.date || "")));
+  const slot = el("div");
+  const open = (row = { published: true }) => {
+    const check = el("input", { type: "checkbox", name: "published", checked: !!row.published });
+    slot.replaceChildren(editor(row.id ? "Edit" : "Add new", fields, row, async (v, form) => {
+      v.published = form.elements.published.checked;
+      await (row.id ? fs.setDoc(fs.doc(db, name, row.id), v) : fs.addDoc(fs.collection(db, name), v));
+      await list(name);
+    }, el("label", { className: "check" }, check, "Show on website")));
+    slot.scrollIntoView();
+  };
+  view().replaceChildren(el("h2", { textContent: heading }),
+    el("p", {}, el("button", { className: "btn btn-blue", textContent: "Add new", onclick: () => open() })), slot,
+    ...rows.map(r => el("div", { className: "line" },
+      safeUrl(r.image) && el("img", { src: fit(r.image, 160), alt: "" }),
+      el("span", { textContent: (r.title || "(no title)") + (r.published ? "" : " — hidden") }),
+      el("button", { textContent: "Edit", onclick: () => open(r) }),
+      el("button", { textContent: "Delete", onclick: async () => {
+        if (!confirm(`Delete “${r.title || "this item"}”?`)) return;
+        try { await fs.deleteDoc(fs.doc(db, name, r.id)); await list(name); } catch (err) { fail(err); }
+      } }))));
+}
+
+async function pageText() {
+  const ref = fs.doc(db, "content", "text");
+  const saved = (await fs.getDoc(ref)).data() || {};
+  const pages = [...new Set(TEXTS.map(t => t[0]))];
+  const slot = el("div");
+  const pick = el("select", {}, ...pages.map(p => el("option", { textContent: p })));
+  const show = () => {
+    const mine = TEXTS.filter(t => t[0] === pick.value);
+    const fields = mine.map(([, key, def], i) => [key, `Text ${i + 1}: “${def.slice(0, 50)}${def.length > 50 ? "…" : ""}”`, "textarea"]);
+    const current = Object.fromEntries(mine.map(([, key, def]) => [key, saved[key] || def]));
+    slot.replaceChildren(editor(pick.value, fields, current, async v => {
+      for (const [, key, def] of mine) {
+        if (v[key] && v[key] !== def.trim()) saved[key] = v[key]; else delete saved[key];
+      }
+      await fs.setDoc(ref, saved);
+    }));
+  };
+  pick.onchange = show;
+  view().replaceChildren(el("h2", { textContent: "Page text" }), el("p", { textContent: "Choose a page and change its wording. Clear a box to go back to the original." }),
+    el("label", { textContent: "Page" }, pick), slot);
+  show();
+}
+
+async function subscribers() {
+  const rows = (await fs.getDocs(fs.collection(db, "subscribers"))).docs.map(d => d.data());
+  const emails = rows.map(r => r.email);
+  const download = () => {
+    // a leading quote stops spreadsheet programs from running an address as a formula
+    const csv = ["email", ...emails.map(e => `"${(/^[=+\-@]/.test(e) ? "'" : "") + e.replaceAll('"', '""')}"`)].join("\r\n");
+    el("a", { href: URL.createObjectURL(new Blob([csv], { type: "text/csv" })), download: "subscribers.csv" }).click();
+  };
+  view().replaceChildren(el("h2", { textContent: `Subscribers (${rows.length})` }),
+    el("p", { textContent: "To send a newsletter, copy the addresses into the BCC line of your email, or import the CSV into a mailing service. Remove anyone who asks to unsubscribe." }),
+    el("p", {}, el("button", { className: "small", textContent: "Copy all addresses", onclick: () => navigator.clipboard.writeText(emails.join(", ")).then(() => say("Copied."), fail) }),
+      " ", el("button", { className: "small", textContent: "Download CSV", onclick: download })),
+    ...rows.map(r => el("div", { className: "line" }, el("span", { textContent: r.email }),
+      el("button", { textContent: "Remove", onclick: async () => {
+        if (!confirm(`Remove ${r.email}?`)) return;
+        try { await fs.deleteDoc(fs.doc(db, "subscribers", r.email)); await subscribers(); } catch (err) { fail(err); }
+      } }))));
+}
+
+const TABS = [
+  ["Site settings", () => single("settings/site", "Site settings", SETTINGS, "Leave a box empty to keep what the website already shows.")],
+  ["Page text", pageText],
+  ...Object.entries(LISTS).map(([k, [label]]) => [label, () => list(k)]),
+  ["Subscribers", subscribers],
+  ["Media settings", () => single("private/cloudinary", "Media settings", [["cloudName", "Cloudinary cloud name"], ["preset", "Cloudinary upload preset (unsigned)"]],
+    "Only admins can see these.")]
+];
+
+/* ---------- sign in ---------- */
+async function boot() {
+  if (!await start(true)) return say("Setup needed: publish this website with Firebase Hosting. See SETUP.md.", 0);
+  say("");
+  const tabs = TABS.map(([label, open]) => el("button", { type: "button", textContent: label, onclick: async e => {
+    tabs.forEach(b => b.setAttribute("aria-current", b === e.target));
+    view().replaceChildren(el("p", { textContent: "Loading…" }));
+    try { await open(); } catch (err) { fail(err); }
+  } }));
+  $("#tabs").replaceChildren(...tabs);
+
+  au.onAuthStateChanged(auth, async user => {
+    $("#login").hidden = !!user;
+    $("#app").hidden = true;
+    view().replaceChildren();
+    if (!user) return;
+    const allowed = await fs.getDoc(fs.doc(db, "admins", user.uid)).then(d => d.exists(), () => false);
+    if (!allowed) {
+      say(`This account is not an admin. Its user ID is ${user.uid}`, 0);
+      $("#login").hidden = false;
+      return au.signOut(auth);
+    }
+    $("#app").hidden = false;
+    tabs[0].click();
+  });
+
+  $("#login").onsubmit = async e => {
+    e.preventDefault();
+    say("Signing in…", 0);
+    const f = e.target.elements;
+    try { await au.signInWithEmailAndPassword(auth, f.email.value, f.password.value); say(""); e.target.reset(); }
+    catch { say("Wrong email or password, or too many attempts."); }
+  };
+  $("#reset").onclick = async () => {
+    const email = $("#login").elements.email.value;
+    if (!email) return say("Type your email first.");
+    await au.sendPasswordResetEmail(auth, email).catch(() => {});
+    say("If that account exists, a reset email has been sent.");
+  };
+  $("#logout").onclick = () => au.signOut(auth);
+}
+boot().catch(fail);
+
+</script>
+</body>
+</html>

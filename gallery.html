@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Gallery | Situka Community Foundation</title>
+<meta content="Photos from the work of Situka Community Foundation." name="description"/>
+<meta content="#345dac" name="theme-color"/>
+<meta content="Gallery | Situka Community Foundation" property="og:title"/>
+<meta content="Photos from the work of Situka Community Foundation." property="og:description"/>
+<meta content="logo-full.png" property="og:image"/>
+<link href="favicon.png" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&amp;family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,500&amp;display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --blue:#345dac;--blue-d:#1f3b73;--ink:#111a30;--red:#e62e36;--red-d:#c11f27;
+  --green:#71bf59;--green-d:#3d7f2c;--purple:#623a9a;
+  --bg:#fff;--soft:#f4f6fb;--line:#e1e6f1;--muted:#56607a;
+  --radius:18px;--shadow:0 18px 45px -22px rgba(31,59,115,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:"Figtree",system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:17px}
+img,svg{max-width:100%;display:block}
+img{height:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+a{color:var(--blue)}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.14;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,5.6vw,4.3rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.75rem);margin-bottom:16px}
+h3{font-size:1.3rem;margin-bottom:8px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:100;background:#fff;padding:8px 14px}
+:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
+
+/* header */
+.header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.header::before,.footer::before{content:"";display:block;height:4px;background:linear-gradient(90deg,var(--red) 0 25%,var(--green) 25% 50%,var(--purple) 50% 75%,var(--blue) 75%)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{height:56px;width:auto}
+.brand strong{display:block;font-family:"Fraunces",serif;font-size:1.15rem;line-height:1.1}
+.brand span{display:block;font-size:.78rem;color:var(--muted)}
+.menu{display:flex;align-items:center;gap:26px;list-style:none}
+.menu a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;padding:6px 0;border-bottom:2px solid transparent}
+.menu a:hover,.menu a[aria-current]{color:var(--blue);border-color:var(--green)}
+.menu .btn,.menu .btn:hover{color:#fff;border:0;padding:11px 22px}
+.toggle{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font:700 .9rem "Figtree",sans-serif;color:var(--ink);cursor:pointer}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:15px 28px;border-radius:999px;border:2px solid transparent;font:700 1rem "Figtree",sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-red{background:var(--red-d);color:#fff}.btn-red:hover{background:#a5161e}
+.btn-blue{background:var(--blue);color:#fff}.btn-blue:hover{background:var(--blue-d)}
+.btn-line{border-color:currentColor;color:var(--blue-d);background:transparent}
+.btn-light{background:#fff;color:var(--blue-d)}
+.actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+
+/* hero */
+.hero{background:radial-gradient(900px 500px at 88% 20%,#e9e2f6,transparent 70%),radial-gradient(700px 500px at 0% 100%,#e6f4e1,transparent 70%),var(--soft);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;padding:84px 0 110px}
+.hero h1 em{font-style:italic;color:var(--blue)}
+.lead{font-size:1.18rem;color:var(--muted);max-width:58ch;margin-top:18px}
+.hero-art{position:relative;aspect-ratio:1;display:grid;place-items:center}
+.hero-art::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fff;box-shadow:var(--shadow)}
+.hero-art::after{content:"";position:absolute;inset:-18px;border-radius:50%;border:2px dashed #b9c4e0;animation:spin 90s linear infinite}
+.hero-art img{position:relative;width:68%;animation:rise 1.2s ease both}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}}
+
+.page-hero{background:linear-gradient(120deg,var(--blue-d),var(--blue) 55%,var(--purple));color:#fff;padding:78px 0 84px;position:relative;overflow:hidden}
+.page-hero::after{content:"";position:absolute;right:-60px;bottom:-90px;width:380px;height:380px;background:url(logo-mark.png) center/contain no-repeat;opacity:.14;filter:brightness(0) invert(1)}
+.page-hero h1{font-size:clamp(2.2rem,4.6vw,3.5rem);max-width:18ch}
+.page-hero .lead{color:#e4e9fb}
+
+/* quick actions */
+.quick{margin-top:-52px;position:relative;z-index:2}
+.quick .wrap{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.quick a{padding:28px 30px;text-decoration:none;color:var(--ink);border-top:5px solid var(--c);transition:background .2s}
+.quick a:hover{background:var(--soft)}
+.quick b{display:block;font-family:"Fraunces",serif;font-size:1.25rem}
+.quick span{color:var(--muted);font-size:.95rem}
+
+/* sections */
+section.block{padding:96px 0}
+.soft{background:var(--soft)}
+.head{max-width:640px;margin-bottom:46px}
+.head p{color:var(--muted)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.four{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;border-top:5px solid var(--c,var(--blue));transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card p,.card li{color:var(--muted);font-size:.97rem}
+.card ul{margin:14px 0 0 18px}
+.more{display:inline-block;margin-top:16px;font-weight:700;text-decoration:none}
+.r{--c:var(--red)}.g{--c:var(--green)}.p{--c:var(--purple)}.b{--c:var(--blue)}
+.icon{width:46px;height:46px;margin-bottom:18px;fill:none;stroke:var(--c,var(--blue));stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 28px 62px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:20px;top:46px;bottom:4px;width:2px;background:var(--line)}
+.steps p{color:var(--muted)}
+
+.band{background:var(--blue-d);color:#fff;padding:80px 0;text-align:center}
+.band p{color:#d6ddf4;max-width:56ch;margin:0 auto}
+.band .actions{justify-content:center}
+.band .btn-line{color:#fff}
+
+details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:12px;padding:0 22px}
+summary{cursor:pointer;font-weight:700;padding:18px 0}
+details p{padding-bottom:18px;color:var(--muted)}
+
+/* forms */
+.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:34px;box-shadow:var(--shadow)}
+form .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-weight:600;font-size:.92rem;margin-bottom:16px}
+input,select,textarea{width:100%;margin-top:6px;padding:13px 14px;border:1.5px solid #c9d1e4;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:3px solid #cdd9f5;outline-offset:0}
+fieldset{border:0;margin-bottom:18px}
+legend{font-weight:700;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:block;padding:10px 18px;border:1.5px solid #c9d1e4;border-radius:999px}
+.chips input:checked+span{background:var(--blue);border-color:var(--blue);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--purple);outline-offset:2px}
+.send{display:flex;flex-wrap:wrap;gap:12px}
+.status{margin-top:14px;font-weight:600;color:var(--green-d)}
+.note{font-size:.88rem;color:var(--muted);margin-top:14px}
+
+.contact-list{list-style:none;margin-top:26px}
+.contact-list li{padding:18px 0;border-bottom:1px solid var(--line)}
+.contact-list b{display:block;font-size:.85rem;color:var(--muted);font-weight:600}
+.contact-list a{font-size:1.15rem;font-weight:700;text-decoration:none;overflow-wrap:anywhere}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.tile{aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;position:relative;background:linear-gradient(140deg,var(--c),var(--blue-d));color:#fff;border:0;cursor:default}
+.tile img{width:100%;height:100%;object-fit:cover}
+.tile span{position:absolute;left:20px;bottom:16px;right:20px;font-weight:700;text-align:left;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+.tile.empty::before{content:"";position:absolute;inset:18% 30% 28%;background:url(logo-mark.png) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.35}
+button.tile:not(.empty){cursor:zoom-in}
+dialog{margin:auto;border:0;border-radius:14px;padding:0;max-width:min(1000px,92vw);background:#000}
+dialog img{max-height:85vh}
+dialog::backdrop{background:rgba(10,15,30,.88)}
+dialog button{position:absolute;top:10px;right:10px;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+
+.prose{max-width:760px}
+.prose h2{font-size:1.5rem;margin-top:36px}
+.prose p,.prose ul{margin-bottom:14px;color:var(--muted)}
+.prose ul{padding-left:20px}
+
+/* footer */
+.footer{background:var(--ink);color:#c6cde0;font-size:.95rem}
+.footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.3fr;gap:36px;padding:64px 0 40px}
+.footer h3{font-size:1.05rem;color:#fff}
+.footer ul{list-style:none}.footer li{margin-bottom:8px;overflow-wrap:anywhere}
+.footer a{color:#c6cde0;text-decoration:none}.footer a:hover{color:#fff;text-decoration:underline}
+.footer .logo-card{background:#fff;border-radius:16px;padding:14px;width:170px}
+.copy{border-top:1px solid #2a3552;padding:20px 0;font-size:.85rem}
+.wa{position:fixed;right:18px;bottom:18px;z-index:40;width:58px;height:58px;border-radius:50%;background:#1f8f4c;display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.wa svg{width:30px;height:30px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linejoin:round}
+
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .6s,transform .6s}
+.js .reveal.in{opacity:1;transform:none}
+
+@media(max-width:980px){
+  .toggle{display:block}
+  .menu{display:none;position:absolute;left:0;right:0;top:100%;background:#fff;flex-direction:column;align-items:flex-start;padding:20px 24px 26px;gap:14px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+  .menu.open{display:flex}
+  .hero .wrap,.split{grid-template-columns:1fr}
+  .hero .wrap{padding:56px 0 100px}
+  .hero-art{width:min(380px,82%);margin:0 auto}
+  .four{grid-template-columns:1fr 1fr}
+  .footer .cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .quick .wrap,.four,form .row,.footer .cols{grid-template-columns:1fr}
+  section.block{padding:64px 0}
+  .panel{padding:22px}
+  .brand span span{display:none}
+  .brand img{height:46px}
+  .brand strong{font-size:.98rem}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+.more-menu details{position:relative;border:0;background:none;padding:0;margin:0}
+.more-menu summary{padding:6px 0;font-size:.95rem;font-weight:600}
+.more-menu ul{position:absolute;right:0;top:100%;list-style:none;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 20px;min-width:170px;box-shadow:var(--shadow)}
+.more-menu li{padding:4px 0}
+.subscribe{display:flex;flex-wrap:wrap;gap:14px;align-items:center;padding:28px 0;border-top:1px solid #2a3552}
+.subscribe div{flex:1 1 260px}.subscribe input{width:min(320px,100%);margin:0}.subscribe .status{width:100%;margin:0;color:#a9e39a}
+.slider{position:relative;height:min(82vh,680px);min-height:560px;background:var(--ink);overflow:hidden}
+.slider[hidden],.hero[hidden]{display:none}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .8s,visibility .8s}
+.slide.on{opacity:1;visibility:visible}
+.slide>img{width:100%;height:100%;object-fit:cover}
+.slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,42,.82),rgba(10,18,42,.15))}
+.slide .wrap{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;color:#fff}
+.slide h2{font-size:clamp(2.1rem,5vw,3.8rem);max-width:16ch}.slide p{max-width:52ch;font-size:1.1rem}.slide .btn{margin-top:22px}
+.slider-nav{position:absolute;z-index:2;left:0;right:0;bottom:70px;display:flex;justify-content:center;gap:10px}
+.slider-nav button{border:0;border-radius:999px;min-width:38px;height:38px;padding:0 12px;background:rgba(255,255,255,.22);color:#fff;font-weight:700;cursor:pointer}
+.slider-nav button[aria-current=true]{background:#fff;color:var(--ink)}
+.item{padding:0;overflow:hidden}.item>img,.item>video,.item>iframe{width:100%;aspect-ratio:16/10;object-fit:cover;border:0}
+.item>div{padding:24px}.item p{white-space:pre-line}.item time{font-size:.85rem;font-weight:700;color:var(--blue)}
+[data-payment] p{white-space:pre-line}[data-payment]{margin-bottom:28px}
+@media(max-width:980px){.more-menu ul{position:static;box-shadow:none;border:0;padding:4px 14px}}
+
+.slide::after{content:none}
+.slide>img+.wrap::before{content:none}
+.slide:has(>img)::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,18,42,.85),rgba(10,18,42,.2))}
+.slide>img{animation:zoom 14s ease-out both}.slide.on>img{animation-name:zoomon}
+@keyframes zoom{to{transform:none}}@keyframes zoomon{from{transform:scale(1.12)}}
+.s1{background:radial-gradient(circle at 82% 35%,#7a4cc0,transparent 48%),linear-gradient(125deg,#101d45,#2b4f99 60%,#345dac)}
+.s2{background:radial-gradient(circle at 80% 40%,#a5d98f,transparent 45%),linear-gradient(125deg,#123c2a,#2f6b2a 60%,#4f9a3c)}
+.s3{background:radial-gradient(circle at 80% 40%,#f2767b,transparent 45%),linear-gradient(125deg,#3a1650,#7d2160 55%,#c92a35)}
+.slide h1,.slide h2,.slide .photo-title{font-size:clamp(2.2rem,5vw,4rem);max-width:15ch;margin-bottom:16px}
+.copy-col{max-width:620px}
+.s1 .wrap,.s2 .wrap,.s3 .wrap{flex-direction:row;align-items:center;justify-content:space-between;gap:40px}
+.art{width:min(400px,36vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.14);outline:2px dashed rgba(255,255,255,.4);outline-offset:18px}
+.s1 .art{background:#fff}.art img{width:68%}.art svg{width:68%;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.slide.on .copy-col>*{animation:rise .9s ease both}.slide.on .copy-col>:nth-child(2){animation-delay:.15s}.slide.on .copy-col>:nth-child(3){animation-delay:.3s}
+.slide.on .art{animation:rise 1.1s .2s ease both}
+.slider-nav{align-items:center}.slider-nav .dot{min-width:12px;width:12px;height:12px;padding:0;background:rgba(255,255,255,.45)}
+.slider-nav .dot[aria-current=true]{width:34px;background:#fff}
+.quick .wrap{margin-top:0}
+.pillars .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-bottom:96px}
+.pillar{color:#fff;border-radius:28px;padding:44px 34px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:var(--c)}
+.pillar.r{--c:linear-gradient(150deg,#e62e36,#8f1420)}.pillar.g{--c:linear-gradient(150deg,#4f9a3c,#1f4f1c)}.pillar.p{--c:linear-gradient(150deg,#7a4cc0,#3b1f6b)}
+.pillar::before{content:"";position:absolute;right:-30px;top:-20px;width:200px;height:220px;background:url(logo-mark.png) center/contain no-repeat;filter:brightness(0) invert(1);opacity:.16}
+.pillar h2{font-size:2.4rem;margin-bottom:6px}
+@media(max-width:860px){
+  .slider{height:auto;min-height:0;display:grid}
+  .slide{position:relative;grid-area:1/1;min-height:600px;display:flex}
+  .slide>img{position:absolute;inset:0}
+  .slide .wrap{position:relative;padding:44px 0 160px}
+  .slide:has(>img) .wrap{position:absolute}
+  .s1 .wrap,.s2 .wrap,.s3 .wrap{flex-direction:column-reverse;justify-content:center;gap:44px}
+  .art{width:200px}
+  .pillars .wrap{grid-template-columns:1fr;padding-bottom:64px}
+}
+.chat-open{position:fixed;right:18px;bottom:88px;z-index:41;border:2px solid #fff;border-radius:999px;padding:13px 20px;font:700 .95rem "Figtree",sans-serif;color:#fff;background:linear-gradient(120deg,var(--purple),var(--blue));box-shadow:0 10px 24px rgba(0,0,0,.25);cursor:pointer}
+.chat{position:fixed;right:18px;bottom:150px;z-index:45;width:min(370px,100vw - 36px);height:min(520px,100vh - 180px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 20px 60px rgba(10,18,42,.35);overflow:hidden}
+.chat[hidden]{display:none}
+.chat header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;color:#fff;background:linear-gradient(120deg,var(--purple),var(--blue))}
+.chat header button{background:none;border:0;color:#fff;font-weight:700;cursor:pointer}
+.chat-log{flex:1;min-height:0;overflow-y:auto;padding:14px;display:flex;flex-direction:column;gap:10px;font-size:.95rem}
+.chat-log p{padding:10px 14px;border-radius:14px;max-width:86%;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-log .bot{background:var(--soft);align-self:flex-start}.chat-log .me{background:var(--blue);color:#fff;align-self:flex-end}
+.chat form{display:flex;gap:8px;padding:10px}.chat input{margin:0;flex:1;min-width:0}.chat .btn{padding:10px 18px}
+.chat small{padding:0 14px 12px;color:var(--muted);font-size:.76rem;line-height:1.4}
+.chat-chips{display:flex;gap:6px;overflow-x:auto;padding:4px 10px;flex:none}
+.chat-chips button{white-space:nowrap;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font:600 .82rem "Figtree",sans-serif;color:var(--blue-d);cursor:pointer}
+
+</style>
+</head>
+<body data-page="gallery">
+<a class="skip" href="#main">Skip to content</a>
+<header class="header"><div class="wrap nav">
+<a class="brand" href="index.html"><img alt="" height="56" src="logo-mark.png" width="49"/><span><strong data-set="name">Situka Community Foundation</strong><span data-set="tagline">Changing lives</span></span></a>
+<button aria-controls="menu" aria-expanded="false" class="toggle" type="button">Menu</button>
+<nav aria-label="Main"><ul class="menu" id="menu"><li><a href="index.html">Home</a></li><li><a href="about.html">About</a></li><li><a href="programs.html">Programmes</a></li><li><a href="projects.html">Projects</a></li><li><a href="news.html">News</a></li><li><a href="get-involved.html">Get involved</a></li><li><a href="contact.html">Contact</a></li><li class="more-menu"><details><summary>More</summary><ul><li><a href="events.html">Events</a></li><li><a aria-current="page" href="gallery.html">Gallery</a></li><li><a href="videos.html">Videos</a></li><li><a href="stories.html">Stories</a></li><li><a href="team.html">Our team</a></li><li><a href="newsletter.html">Newsletter</a></li></ul></details></li><li><a class="btn btn-red" href="donate.html">Donate</a></li></ul></nav>
+</div></header>
+<main id="main">
+<section class="page-hero"><div class="wrap"><h1 data-edit="gallery_1">Gallery</h1><p class="lead" data-edit="gallery_2">Moments from our work in the community. Photos are coming soon.</p></div></section>
+<section class="block"><div class="wrap"><div class="gallery" id="gallery"></div></div></section>
+<dialog aria-label="Photo"><img alt="" src="logo-mark.png"/><button type="button">Close</button></dialog><section class="band"><div class="wrap reveal"><h2 data-edit="gallery_3">Every act of kindness lifts someone</h2>
+<p data-edit="gallery_4">Give, volunteer or partner with us. Whatever you can offer, there is a place for it.</p>
+<div class="actions"><a class="btn btn-red" href="donate.html">Donate now</a><a class="btn btn-line" href="get-involved.html">Get involved</a></div></div></section>
+</main>
+<footer class="footer">
+<div class="wrap cols">
+<div><div class="logo-card"><img alt="Situka Community Foundation logo" src="logo-full.png"/></div></div>
+<div><h3>Explore</h3><ul><li><a href="about.html">About us</a></li><li><a href="programs.html">Programmes</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="news.html">News</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+<div><h3>Take action</h3><ul><li><a href="donate.html">Donate</a></li><li><a href="get-involved.html?interest=Volunteer#join">Volunteer</a></li><li><a href="get-involved.html?interest=Partnership#join">Partner with us</a></li></ul></div>
+<div><h3>Reach us</h3><ul><li><a data-set="phone" href="tel:+256702151468">+256 702 151468</a></li><li><a data-set="email" href="mailto:situkacommunity@gmail.com">situkacommunity@gmail.com</a></li><li><a href="https://wa.me/256702151468" rel="noopener" target="_blank">Chat on WhatsApp</a></li><li data-set="location">Uganda</li></ul><ul data-social=""></ul></div>
+</div>
+<div class="wrap"><form class="subscribe" data-subscribe=""><div><h3>Get our newsletter</h3><p>News from the foundation, by email.</p></div>
+<input aria-label="Email address" name="email" placeholder="Your email address" required="" type="email"/><button class="btn btn-red">Subscribe</button><p class="status" role="status"></p></form></div>
+<div class="wrap copy">© <span data-year="">2026</span> Situka Community Foundation. <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="admin.html">Admin</a></div>
+</footer>
+<a aria-label="Chat with us on WhatsApp" class="wa" href="https://wa.me/256702151468" rel="noopener" target="_blank"><svg viewbox="0 0 24 24"><path d="M4 20l1.3-4A8.5 8.5 0 1 1 8.5 19z"></path></svg></a>
+<script>
+// Situka Community Foundation — site behaviour
+window.SITE = { phone: "256702151468", email: "situkacommunity@gmail.com" };
+const PLACEHOLDERS = ["Education support", "Health outreach", "Skills training", "Community clean-up", "Volunteers at work", "Community gatherings"];
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+const toggle = $(".toggle"), menu = $(".menu");
+toggle?.addEventListener("click", () =>
+  toggle.setAttribute("aria-expanded", menu.classList.toggle("open")));
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape" && menu.classList.contains("open")) toggle.click();
+});
+
+const gallery = $("#gallery");
+const dialog = $("dialog");
+if (gallery) {
+  const colours = ["--red", "--green-d", "--purple", "--blue"];
+  PLACEHOLDERS.forEach((caption, i) => {
+    const tile = document.createElement("div");
+    tile.className = "tile empty";
+    tile.style.setProperty("--c", `var(${colours[i % 4]})`);
+    const cap = document.createElement("span");
+    cap.textContent = caption;
+    tile.append(cap);
+    gallery.append(tile);
+  });
+  gallery.addEventListener("click", e => {
+    const img = e.target.closest("button")?.querySelector("img");
+    if (!img) return;
+    Object.assign($("img", dialog), { src: img.dataset.full || img.src, alt: img.alt });
+    dialog.showModal();
+  });
+  $("button", dialog).addEventListener("click", () => dialog.close());
+}
+
+/* Home slideshow */
+window.initSlider = () => {
+  const box = $("[data-slider]");
+  if (!box) return;
+  clearInterval(window.sliderTimer);
+  $(".slider-nav", box)?.remove();
+  const items = $$(".slide", box);
+  if (items.length < 2) return;
+  let at = 0, playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const nav = Object.assign(document.createElement("div"), { className: "slider-nav" });
+  const button = (label, name, action) => {
+    const b = Object.assign(document.createElement("button"), { type: "button", textContent: label, ariaLabel: name, onclick: action });
+    nav.append(b);
+    return b;
+  };
+  const show = i => {
+    at = (i + items.length) % items.length;
+    items.forEach((s, j) => s.classList.toggle("on", j === at));
+    dots.forEach((d, j) => d.setAttribute("aria-current", j === at));
+  };
+  const run = () => {
+    clearInterval(window.sliderTimer);
+    if (playing) window.sliderTimer = setInterval(() => show(at + 1), 6000);
+    pause.textContent = playing ? "Pause" : "Play";
+  };
+  button("‹", "Previous slide", () => { show(at - 1); run(); });
+  const dots = items.map((_, i) => button("", `Slide ${i + 1}`, () => { show(i); run(); }));
+  button("›", "Next slide", () => { show(at + 1); run(); });
+  const pause = button("Pause", "Pause or play slides", () => { playing = !playing; run(); });
+  nav.querySelectorAll("button[aria-label^=Slide]").forEach(d => d.className = "dot");
+  box.append(nav);
+  let x = null;
+  box.ontouchstart = e => x = e.touches[0].clientX;
+  box.ontouchend = e => {
+    const d = e.changedTouches[0].clientX - x;
+    if (Math.abs(d) > 50) { show(at + (d < 0 ? 1 : -1)); run(); }
+  };
+  show(0);
+  run();
+};
+window.initSlider();
+
+/* Forms open WhatsApp or email with the message filled in (no server needed). */
+$$("form[data-subject]").forEach(form => {
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const lines = [form.dataset.subject, ""];
+    for (const [key, value] of data) if (value.trim()) lines.push(`${key}: ${value.trim()}`);
+    const text = lines.join("\n");
+    const byEmail = e.submitter?.value === "email";
+    if (byEmail) {
+      location.href = `mailto:${window.SITE.email}?subject=${encodeURIComponent(form.dataset.subject)}&body=${encodeURIComponent(text)}`;
+    } else {
+      window.open(`https://wa.me/${window.SITE.phone}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+    $(".status", form).textContent =
+      `Your message is ready in ${byEmail ? "your email app" : "WhatsApp"}. Press send there to deliver it.`;
+  });
+});
+
+// Preselect "?interest=Volunteer" etc.
+const interest = new URLSearchParams(location.search).get("interest");
+const select = $("select[name='I am interested in']");
+if (interest && select && [...select.options].some(o => o.value === interest)) select.value = interest;
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+  }), { threshold: .1 });
+  $$(".reveal").forEach(el => io.observe(el));
+}
+
+$$("[data-year]").forEach(el => el.textContent = new Date().getFullYear());
+
+/* Situka assistant: runs entirely in the visitor's browser. No API, no cost, no question limit.
+   It matches a question against built-in answers, the admin's own answers and the website content. */
+(() => {
+  const STOP = new Set("a an the is are am was do does did you your we our i me my to of in on for and or with it this that can could would will how what when who which why please tell about have has there be get want need know some any us at by from if more".split(" "));
+  const SAME = {
+    donate: "donation donations give giving gift contribute contribution sponsor money fund funds pledge pay payment support",
+    volunteer: "volunteering join help helping intern internship",
+    partner: "partnership partnering collaborate collaboration company ngo church organisation organization",
+    contact: "call phone number reach telephone whatsapp email mail talk message",
+    location: "where located address office find based country district",
+    programme: "programmes program programs project projects work activities activity services",
+    education: "school schools fees study learn learning uniform books scholarship student child",
+    health: "medical hospital clinic sick hygiene water sanitation",
+    livelihood: "skills job jobs training business savings work income women youth vocational",
+    care: "orphan orphans elderly family families food protection",
+    newsletter: "subscribe updates news",
+    items: "clothes clothing shoes food equipment goods"
+  };
+  const WORD = {};
+  Object.entries(SAME).forEach(([root, list]) => list.split(" ").forEach(w => WORD[w] ??= root));
+  // correct a small typo to a word the assistant knows
+  const known = w => WORD[w] || WORD[w.replace(/s$/, "")] ||
+    (w.length > 4 ? WORD[Object.keys(WORD).find(k => close(w, k))] : undefined);
+  const tokens = text => (text.toLowerCase().match(/[a-z0-9]+/g) || []).filter(w => !STOP.has(w))
+    .map(w => known(w) || w.replace(/(ing|ed|s)$/, "") || w)
+    .map(w => WORD[w] || w);
+
+  // allows one typing mistake in longer words
+  const close = (a, b) => {
+    if (a === b) return true;
+    if (a.length < 5 || Math.abs(a.length - b.length) > 1) return false;
+    let i = 0; while (a[i] === b[i]) i++;
+    return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i) ||
+      (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  };
+
+  const BASE = [
+    ["donate money how to give a donation", "Open the Donate page, choose an amount and a programme, and send your pledge. We reply with the official payment details. No money is taken on the website.", "donate.html"],
+    ["is my donation safe payment scam account", "Only pay using details confirmed by the foundation on {phone} or {email}.", "donate.html"],
+    ["how is my donation used accountability report", "Contact us with the date and amount of your gift and we will share an update on the programme you supported.", "about.html"],
+    ["give monthly regular donation", "Yes. On the Donate page choose Monthly.", "donate.html"],
+    ["donate items clothes books food equipment", "Yes, items in good condition can be offered. Please contact us first so we can confirm what is needed.", "get-involved.html"],
+    ["volunteer how to join help", "We welcome volunteers to teach, mentor, help at outreach days, take photos or support the office. Fill in the form on the Get involved page.", "get-involved.html"],
+    ["partner partnership company organisation collaborate", "Organisations can co-fund programmes, send staff teams or share expertise. Use the form on the Get involved page.", "get-involved.html"],
+    ["fundraise fundraising walk school drive birthday", "You can run a walk, a school drive or a birthday appeal for the foundation. Tell us your idea on the Get involved page.", "get-involved.html"],
+    ["contact phone email whatsapp", "Call or WhatsApp {phone}, or email {email}.", "contact.html"],
+    ["where are you located address country", "Situka Community Foundation works in Uganda. For directions or visits, contact us on {phone}.", "contact.html"],
+    ["who are you what is situka foundation about", "Situka Community Foundation is a charity organisation in Uganda. Situka is a call to rise: we help people and communities improve their lives.", "about.html"],
+    ["mission vision goal aim", "Our mission is to empower vulnerable people and communities through education, health, skills and care. Our vision is self-reliant communities where every person lives with dignity and hope.", "about.html"],
+    ["values principles", "Compassion, integrity, participation and inclusion.", "about.html"],
+    ["programmes what do you do work", "We work in education support, community health, skills and livelihoods, and child and family care.", "programs.html"],
+    ["education school fees children", "Education support covers scholastic materials and uniforms, school fees for vulnerable learners, and mentorship.", "programs.html"],
+    ["health medical hygiene water", "Community health covers health education and outreach days, hygiene and clean water, and referrals to health facilities.", "programs.html"],
+    ["livelihood skills training women youth business", "Skills and livelihoods covers vocational and business skills, savings groups and support for small enterprises.", "programs.html"],
+    ["care orphan elderly family food", "Child and family care covers food and household essentials, child protection awareness and referrals.", "programs.html"],
+    ["need assistance apply request support for my family child sponsorship beneficiary", "If you or someone you know needs support, contact us on {phone} or use the Contact page and choose Request for support. We cannot promise help before we have spoken with you.", "contact.html"],
+    ["subscribe newsletter updates", "Enter your email in the newsletter box at the bottom of the page.", "newsletter.html"],
+    ["event upcoming activity", "See the Events page for upcoming activities.", "events.html"],
+    ["photo video gallery", "Visit the Gallery and Videos pages.", "gallery.html"],
+    ["team staff leader director founder", "Please see the Our team page, or contact us on {phone}.", "team.html"],
+    ["privacy personal data information", "Our privacy notice explains what we collect and how to have it removed.", "privacy.html"]
+  ].map(([q, a, link]) => ({ q, a, link }));
+
+  function answer(question, extra = []) {
+    const text = question.toLowerCase();
+    if (/suicid|kill (myself|me)|end my life|want to die|hurt(ing)? myself|self.?harm/.test(text))
+      return { a: "I am really sorry you are feeling this way. You deserve help from a person right now. Please call 999 or 112, go to the nearest health facility, or ask someone you trust to stay with you. You can also call us on {phone}." };
+    if (/emergency|in danger|being (abused|beaten)|abus(e|ing)|attacked|rape/.test(text))
+      return { a: "If someone is in danger, call the police or emergency services on 999 or 112 now. In Uganda the child helpline is 116. You can also call us on {phone}." };
+    if (/^\s*(hi+|hello|hey|good (morning|afternoon|evening)|oli otya)\b[\s!.]*$/.test(text)) return { a: "Hello! Ask me about our programmes, donating or volunteering." };
+    if (/^\s*(thanks?|thank you|webale)\b[\s!.]*$/.test(text)) return { a: "You are welcome. Thank you for your interest in Situka." };
+
+    // "What do you do?" has only small words, so give it a topic
+    if (/what (do|does) .{0,30}\bdo\b/.test(text)) question = "programmes work";
+    const asked = [...new Set(tokens(question))];
+    if (!asked.length) return null;
+    const docs = [...extra.map(e => ({ ...e, boost: 1.4 })), ...BASE].map(d => ({ ...d, key: tokens(d.q), body: tokens(d.a) }));
+    const weight = Object.fromEntries(asked.map(w => [w, Math.log(1 + docs.length / (1 + docs.filter(d => d.key.some(k => close(w, k)) || d.body.includes(w)).length))]));
+    let best, top = 0;
+    for (const d of docs) {
+      let score = 0, hits = 0;
+      for (const w of asked) {
+        const found = d.key.some(k => close(w, k)) ? 1 : d.body.includes(w) ? .4 : 0;
+        score += found * weight[w]; hits += found;
+      }
+      score *= (hits / asked.length) * (d.boost || 1) / (1 + d.key.length * .03);
+      if (score > top) { top = score; best = d; }
+    }
+    return top > .35 ? best : null;
+  }
+  window.situkaAnswer = answer;
+
+  const make = (tag, props, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  const fill = s => s.replaceAll("{phone}", "+" + window.SITE.phone).replaceAll("{email}", window.SITE.email);
+  const log = make("div", { className: "chat-log" });
+  log.setAttribute("aria-live", "polite");
+  const say = (text, who, link) => {
+    const p = make("p", { className: who, textContent: text });
+    if (link && /^(https:\/\/|[\w-]+\.html)/.test(link)) p.append(make("br", {}), make("a", { href: link, textContent: "Read more →" }));
+    log.append(p);
+    log.scrollTop = log.scrollHeight;
+  };
+  const ask = q => {
+    say(q, "me");
+    const found = answer(q, window.assistantAnswers || []);
+    if (found) say(fill(found.a), "bot", found.link);
+    else say(fill("I do not have an answer to that. Please WhatsApp {phone} or email {email} and a person will help."), "bot", "contact.html");
+  };
+  say("Hello! I can answer questions about Situka. Type a question or pick one below.", "bot");
+  const input = make("input", { required: true, maxLength: 300, placeholder: "Type your question", ariaLabel: "Your question" });
+  const form = make("form", { onsubmit: e => { e.preventDefault(); const q = input.value.trim(); if (q) ask(q); input.value = ""; } },
+    input, make("button", { className: "btn btn-blue", textContent: "Send" }));
+  const chips = make("div", { className: "chat-chips" }, ...["How can I donate?", "How do I volunteer?", "What do you do?", "Contact"]
+    .map(q => make("button", { type: "button", textContent: q, onclick: () => ask(q) })));
+  const opener = make("button", { type: "button", className: "chat-open", textContent: "Ask Situka", onclick: () => toggle(panel.hidden) });
+  const toggle = open => { panel.hidden = !open; (open ? input : opener).focus(); };
+  const panel = make("section", { className: "chat", hidden: true, ariaLabel: "Situka assistant", onkeydown: e => { if (e.key === "Escape") toggle(false); } },
+    make("header", {}, make("strong", { textContent: "Situka assistant" }), make("button", { type: "button", textContent: "Close", onclick: () => toggle(false) })),
+    log, chips, form, make("small", { textContent: "Automatic answers. In an emergency call 999 or 112." }));
+  document.body.append(panel, opener);
+})();
+
+</script>
+<script type="module">
+
+const base = "https://www.gstatic.com/firebasejs/13.5.1/firebase-";
+let app, db, auth, fs, au;
+
+let config = null, configured = false;
+async function start(withAuth = false) {
+  config = await fetch("/__/firebase/init.json").then(r => r.ok ? r.json() : null).catch(() => null);
+  configured = !!config?.apiKey;
+  if (!configured) return false;
+  const { initializeApp } = await import(base + "app.js");
+  app = initializeApp(config);
+  fs = await import(base + "firestore.js");
+  db = fs.getFirestore(app);
+  if (withAuth) {
+    au = await import(base + "auth.js");
+    auth = au.getAuth(app);
+  }
+  return true;
+}
+// Only web links, site pages, phone and email links are ever used from stored content.
+const safeUrl = u => /^(https:\/\/|mailto:|tel:|[\w-]+\.html)/i.test(u || "") ? u : "";
+
+// Ask Cloudinary for a resized, compressed copy.
+const fit = (url, width = 1600) =>
+  safeUrl(url).replace(/(res\.cloudinary\.com\/[^/]+\/(?:image|video)\/upload\/)/, `$1f_auto,q_auto,c_limit,w_${width}/`);
+
+const youtubeId = u => (u || "").match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/)?.[1];
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k in node) node[k] = v; else node.setAttribute(k, v);
+  }
+  node.append(...children.filter(Boolean));
+  return node;
+}
+
+// Shows the content that admins publish. Without Firebase the built-in pages show as they are.
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const ready = await start().catch(() => false);
+
+/* Newsletter sign-up */
+$$("[data-subscribe]").forEach(form => form.addEventListener("submit", async e => {
+  e.preventDefault();
+  const status = form.querySelector(".status");
+  if (!ready) { status.textContent = "Sign-up is not available yet."; return; }
+  const email = form.elements.email.value.trim().toLowerCase();
+  status.textContent = "Saving…";
+  try {
+    await fs.setDoc(fs.doc(db, "subscribers", email), { email, createdAt: fs.serverTimestamp() });
+    status.textContent = "Thank you. You are subscribed.";
+    form.reset();
+  } catch (err) {
+    status.textContent = err.code === "permission-denied"
+      ? "We could not add that address. It may already be subscribed."
+      : "We could not save that. Please try again.";
+  }
+}));
+
+async function published(name) {
+  const snap = await fs.getDocs(fs.query(fs.collection(db, name), fs.where("published", "==", true)));
+  return snap.docs.map(d => d.data()).sort((a, b) =>
+    (a.order ?? 100) - (b.order ?? 100) || String(b.date || "").localeCompare(String(a.date || "")));
+}
+const one = async path => (await fs.getDoc(fs.doc(db, ...path.split("/")))).data() || {};
+
+function applySettings(s) {
+  for (const key of ["name", "tagline", "location", "paymentDetails"])
+    if (s[key]) $$(`[data-set="${key}"]`).forEach(n => n.textContent = s[key]);
+  if (s.paymentDetails) $$("[data-payment]").forEach(n => n.hidden = false);
+  if (s.phone) {
+    const digits = s.phone.replace(/\D/g, "");
+    window.SITE.phone = digits;
+    $$('a[href^="tel:"]').forEach(a => a.href = "tel:+" + digits);
+    $$('a[href^="https://wa.me/"]').forEach(a => a.href = "https://wa.me/" + digits);
+    $$('[data-set="phone"]').forEach(n => n.textContent = s.phone);
+  }
+  if (s.email) {
+    window.SITE.email = s.email;
+    $$('a[href^="mailto:"]').forEach(a => a.href = "mailto:" + s.email);
+    $$('[data-set="email"]').forEach(n => n.textContent = s.email);
+  }
+  if (safeUrl(s.logo)) $$('.brand img, .logo-card img, .hero-art img').forEach(i => i.src = fit(s.logo, 800));
+  for (const net of ["facebook", "instagram", "tiktok", "youtube", "x"])
+    if (safeUrl(s[net])) $$("[data-social]").forEach(u => u.append(el("li", {},
+      el("a", { href: s[net], target: "_blank", rel: "noopener", textContent: net === "x" ? "X" : net[0].toUpperCase() + net.slice(1) }))));
+  const amounts = (s.amounts || "").split(";").map(a => a.trim()).filter(Boolean);
+  const chips = $('input[name="Amount"]')?.closest(".chips");
+  if (chips && amounts.length) chips.replaceChildren(...amounts.map((a, i) =>
+    el("label", {}, el("input", { type: "radio", name: "Amount", value: a, checked: i === 0 }), el("span", { textContent: a }))));
+}
+
+function slider(slides) {
+  const box = $("[data-slider]");
+  slides = slides.filter(s => safeUrl(s.image));
+  if (!box || !slides.length) return;
+  const items = slides.map((s, i) => el("div", { className: "slide" + (i ? "" : " on") },
+    el("img", { src: fit(s.image), alt: "" }),
+    el("div", { className: "wrap" },
+      el(i ? "h2" : "h1", { textContent: s.title || "" }), el("p", { textContent: s.text || "" }),
+      safeUrl(s.link) && el("a", { className: "btn btn-red", href: s.link, textContent: s.button || "Learn more" }))));
+  box.replaceChildren(...items);
+  items[0].querySelector("h1").className = "photo-title";
+  window.initSlider();
+}
+
+const colours = ["r", "g", "p", "b"];
+function card(item, i) {
+  const video = youtubeId(item.video);
+  const media = video ? el("iframe", { src: `https://www.youtube-nocookie.com/embed/${video}`, title: item.title || "Video", allowFullscreen: true, loading: "lazy" })
+    : safeUrl(item.video) ? el("video", { src: fit(item.video, 900), controls: true, preload: "metadata" })
+    : safeUrl(item.image) ? el("img", { src: fit(item.image, 800), alt: item.title || "", loading: "lazy" }) : null;
+  return el("article", { className: `card item ${colours[i % 4]}` }, media, el("div", {},
+    item.date && el("time", { textContent: item.date }),
+    el("h3", { textContent: item.title || "" }),
+    item.role && el("strong", { textContent: item.role }),
+    el("p", { textContent: item.text || "" }),
+    safeUrl(item.link) && el("a", { className: "more", href: item.link, textContent: item.button || "Read more" })));
+}
+
+function programmes(list) {
+  if (!list.length) return;
+  const cards = $('[data-list="programCards"]');
+  cards?.replaceChildren(...list.map((p, i) => el("article", { className: `card ${colours[i % 4]}` },
+    el("h3", { textContent: p.title }), el("p", { textContent: p.text || "" }),
+    el("a", { className: "more", href: "programs.html", textContent: "Learn more →" }))));
+  $('[data-list="programBlocks"]')?.replaceChildren(...list.map((p, i) => el("section", { className: "block" + (i % 2 ? " soft" : "") },
+    el("div", { className: "wrap split" },
+      el("div", {}, el("h2", { textContent: p.title }), el("p", { className: "lead", textContent: p.text || "" }),
+        safeUrl(p.image) && el("img", { src: fit(p.image, 900), alt: "", style: "border-radius:18px;margin-top:22px" }),
+        el("div", { className: "actions" }, el("a", { className: "btn btn-blue", href: "donate.html", textContent: "Support this programme" }))),
+      p.items && el("div", { className: `card ${colours[i % 4]}` }, el("h3", { textContent: "What this includes" }),
+        el("ul", {}, ...p.items.split("\n").filter(Boolean).map(t => el("li", { textContent: t }))))))));
+  const select = $('select[name="Programme"]');
+  select?.replaceChildren(...["Where it is needed most", ...list.map(p => p.title)].map(t => el("option", { textContent: t })));
+}
+
+async function render() {
+  const page = document.body.dataset.page;
+  // each part loads on its own so one failure does not blank the others
+  const jobs = [
+    one("settings/site").then(applySettings),
+    one("content/text").then(t => $$("[data-edit]").forEach(n => { if (t[n.dataset.edit]) n.textContent = t[n.dataset.edit]; }))
+  ];
+  if (page === "index") jobs.push(
+    published("slides").then(slider),
+    published("news").then(list => {
+      if (!list.length) return;
+      $('[data-list="latest"]').replaceChildren(...list.slice(0, 3).map(card));
+      $("[data-latest]").hidden = false;
+    }));
+  if (["index", "programs", "donate"].includes(page)) jobs.push(published("programs").then(programmes));
+  if (["projects", "news", "events", "videos", "stories", "team", "newsletter"].includes(page))
+    jobs.push(published(page === "newsletter" ? "newsletters" : page).then(list => {
+      if (list.length) $(`[data-list="${page}"]`).replaceChildren(...list.map(card));
+    }));
+  if (page === "gallery") jobs.push(published("gallery").then(list => {
+    list = list.filter(p => safeUrl(p.image));
+    if (!list.length) return;
+    $("#gallery").replaceChildren(...list.map(p => el("button", { type: "button", className: "tile", style: "cursor:zoom-in" },
+      el("img", { src: fit(p.image, 700), alt: p.title || "", loading: "lazy", "data-full": fit(p.image) }),
+      el("span", { textContent: p.title || "" }))));
+  }));
+  (await Promise.allSettled(jobs)).forEach(r => r.status === "rejected" && console.warn(r.reason));
+}
+async function teachAssistant() {
+  const [faqs, ...lists] = await Promise.all(["faqs", "programs", "projects", "events", "news"].map(published));
+  const pages = ["programs.html", "projects.html", "events.html", "news.html"];
+  window.assistantAnswers = [
+    ...faqs.map(f => ({ q: f.title, a: f.text, link: safeUrl(f.link) })),
+    ...lists.flatMap((list, n) => list.map(i => ({ q: i.title, a: [i.title, i.date, i.role, i.text].filter(Boolean).join(". "), link: pages[n] })))
+  ];
+}
+if (ready) { render(); teachAssistant().catch(err => console.warn(err)); }
+
+</script>
+</body>
+</html>
